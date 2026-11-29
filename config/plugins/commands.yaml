@@ -1,0 +1,119 @@
+commands:
+  srs-status:
+    description: Check Georgia SRS server status
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\tasklist.exe'
+      args: '/FI "IMAGENAME eq SRS-Server-Commandline.exe"'
+    ephemeral: true
+
+  srs-start:
+    description: Start Georgia SRS server
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -Command "if (-not (Get-Process -Name 'SRS-Server-Commandline' -ErrorAction SilentlyContinue)) { Start-Process -FilePath 'C:\Program Files\DCS-SimpleRadio-Standalone\ServerCommandLine-Windows\SRS-Server-Commandline.exe' -WorkingDirectory 'C:\Program Files\DCS-SimpleRadio-Standalone\ServerCommandLine-Windows' -ArgumentList ('-cfg=' + [char]34 + 'C:\Users\YOUR_WINDOWS_USER\Saved Games\DCS.dcs_serverrelease\Config\SRS.cfg' + [char]34) -ErrorAction Stop; Write-Output 'SRS startup initiated.' } else { Write-Output 'SRS is already running.' }"
+    ephemeral: true
+
+  srs-stop:
+    description: Stop Georgia SRS server
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\taskkill.exe'
+      args: '/IM SRS-Server-Commandline.exe /F'
+    ephemeral: true
+
+  srs-restart:
+    description: Restart Georgia SRS server
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -Command "Get-Process -Name 'SRS-Server-Commandline' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction Stop; Start-Sleep -Seconds 3; Start-Process -FilePath 'C:\Program Files\DCS-SimpleRadio-Standalone\ServerCommandLine-Windows\SRS-Server-Commandline.exe' -WorkingDirectory 'C:\Program Files\DCS-SimpleRadio-Standalone\ServerCommandLine-Windows' -ArgumentList ('-cfg=' + [char]34 + 'C:\Users\YOUR_WINDOWS_USER\Saved Games\DCS.dcs_serverrelease\Config\SRS.cfg' + [char]34) -ErrorAction Stop; Write-Output 'SRS restart initiated.'"
+    ephemeral: true
+
+  srs-health:
+    description: Run Georgia SRS system diagnostics
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -ExecutionPolicy Bypass
+        -File "C:\F99th\ServerOps\Scripts\SRS-Health.ps1"
+    ephemeral: true
+
+  liveops-start:
+    description: Start F99th LiveOps map
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -NonInteractive -ExecutionPolicy Bypass
+        -File "C:\F99th\ServerOps\Scripts\LiveOps-Control.ps1"
+        -Action Start
+    ephemeral: true
+
+  liveops-stop:
+    description: Stop F99th LiveOps map
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -NonInteractive -ExecutionPolicy Bypass
+        -File "C:\F99th\ServerOps\Scripts\LiveOps-Control.ps1"
+        -Action Stop
+    ephemeral: true
+
+  liveops-restart:
+    description: Restart F99th LiveOps map
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -NonInteractive -ExecutionPolicy Bypass
+        -File "C:\F99th\ServerOps\Scripts\LiveOps-Control.ps1"
+        -Action Restart
+    ephemeral: true
+
+  liveops-status:
+    description: Check F99th LiveOps map status
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -NonInteractive -ExecutionPolicy Bypass
+        -File "C:\F99th\ServerOps\Scripts\LiveOps-Control.ps1"
+        -Action Status
+    ephemeral: true
+
+  liveops-health:
+    description: Run F99th LiveOps system diagnostics
+    roles:
+      - Admin
+    execute:
+      shell: true
+      cmd: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      args: >-
+        -NoProfile -NonInteractive -ExecutionPolicy Bypass
+        -File "C:\F99th\ServerOps\Scripts\LiveOps-Control.ps1"
+        -Action Health
+    ephemeral: true
