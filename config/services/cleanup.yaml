@@ -1,0 +1,6 @@
+DEFAULT:
+  in_game_chat:
+    channel:
+      - 1566162167332602126
+      - 1571602549264355438
+    delete_after: 1
